@@ -6,7 +6,7 @@
   "info": {
     "title": "Velocity Credentialing Hub — Operator API",
     "description": "APIs for managing Velocity Credentialing Hub services.",
-    "version": "2.3.0"
+    "version": "2.3.2"
   },
   "servers": [
     {
@@ -3870,6 +3870,7 @@
       "get": {
         "operationId": "getTenants",
         "summary": "Get tenants",
+        "description": "Lists the tenants your access token can reach. Filter by `tenantId`, `did` or both. Repeat a parameter to match any of several values. With both filters, a tenant must match each of them. A value that matches no tenant returns an empty `tenants` list, not an error.\n\nTo find the tenant created for an organization registered on the Velocity Network, pass the organization's DID, for example `?did=did:web:registrar.velocitynetwork.foundation:d:example.com`. The tenant's `id` is the `tenantId` the other operations take.",
         "tags": [
           "Tenants"
         ],
@@ -3890,7 +3891,28 @@
             },
             "in": "query",
             "name": "tenantId",
+            "description": "Return only these tenants. Repeat for several.",
             "required": false
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "in": "query",
+            "name": "did",
+            "description": "Return only the tenants with these DIDs. Repeat for several. Added in Credentialing Hub 2.3.2.",
+            "required": false,
+            "example": "did:web:registrar.velocitynetwork.foundation:d:example.com"
           }
         ],
         "security": [
